@@ -1,0 +1,31 @@
+name: main_b
+
+on:
+  pull_request_target:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - closed
+      - edited
+    branches:
+      - master
+
+jobs:
+  debug_log:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show Event Info
+        run: |
+          echo "Тип события: ${{ github.event.action }}"
+          echo "Кто вызвал: Zamir Bezgeev (master branch)"
+          echo "Номер PR: ${{ github.event.pull_request.number }}"
+
+      - name: Special logic for Closed
+        if: github.event.action == 'closed'
+        run: |
+          if [ "${{ github.event.pull_request.merged }}" = "true" ]; then
+            echo "PR был влит (merged)!"
+          else
+            echo "PR был просто закрыт."
+          fi
